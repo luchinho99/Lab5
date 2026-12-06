@@ -54,6 +54,7 @@ print("Nacisnij 'q', aby zakonczyc program.")
 # ---------------------------------------------------------
 
 prev_time = 0
+previous_terminal_length = 0
 
 try:
 
@@ -129,6 +130,7 @@ try:
         # Wyświetlenie wyników klasyfikacji
         # -------------------------------------------------
 
+        labels: list[str] = []
         if classification_result.classifications:
 
             categories = (
@@ -143,6 +145,7 @@ try:
                     f"{category.category_name}: "
                     f"{category.score:.2f}"
                 )
+                labels.append(label)
 
                 cv2.putText(
                     display_frame,
@@ -153,6 +156,17 @@ try:
                     (255, 255, 0),
                     2
                 )
+
+        terminal_line = "Wyniki klasyfikacji: " + (
+            " | ".join(labels) if labels else "brak wyników"
+        )
+        print(
+            f"\r{terminal_line}"
+            f"{' ' * max(0, previous_terminal_length - len(terminal_line))}",
+            end="",
+            flush=True,
+        )
+        previous_terminal_length = len(terminal_line)
 
 
         # -------------------------------------------------
@@ -172,10 +186,12 @@ try:
 
 except KeyboardInterrupt:
 
-    print("\nProgram przerwany przez Ctrl+C.")
+    print("\nProgram przerwany przez Ctrl+C.", end="")
 
 
 finally:
+
+    print()
 
     # -----------------------------------------------------
     # 4. Zatrzymanie kamery i zamknięcie okien
