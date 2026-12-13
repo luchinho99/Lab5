@@ -144,8 +144,10 @@ try:
                 label = (
                     f"{category.category_name}: "
                     f"{category.score:.2f}"
+                    f"({category.score * 100:.0f}%)"
                 )
-                labels.append(label)
+                if category.score >= 0.40:
+                    labels.append(label)
 
                 cv2.putText(
                     display_frame,
